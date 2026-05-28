@@ -1,0 +1,123 @@
+<Window x:Class="SocioManagerV2.Views.AddSocioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SocioManagerV2.ViewModels"
+        xmlns:converters="clr-namespace:SocioManagerV2.Converters"
+        Title="Add New Member"
+        Height="680" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource ModernWindowStyle}">
+
+    <Window.Resources>
+        <converters:IntToBoolConverter x:Key="IntToBoolConverter"/>
+    </Window.Resources>
+
+    <Window.DataContext>
+        <vm:AddSocioViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <!-- Header -->
+        <Border Background="{StaticResource PrimaryBrush}" 
+                Height="80" 
+                VerticalAlignment="Top">
+            <StackPanel VerticalAlignment="Center" Margin="30,0">
+                <TextBlock Text="Add New Member" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource TextOnPrimaryBrush}"/>
+                <TextBlock Text="Enter member information below" 
+                           FontSize="13" 
+                           Foreground="{StaticResource TextOnPrimaryBrush}"
+                           Opacity="0.8"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <Grid Margin="0,80,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Form Fields -->
+            <ScrollViewer Grid.Row="0" 
+                         Style="{StaticResource ModernScrollViewerStyle}"
+                         Margin="30,20,30,0">
+                <StackPanel DataContext="{Binding NewSocio}">
+                    <TextBlock Text="Name *" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding Nombre, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="First Surname" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding Apellido1, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="Second Surname" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding Apellido2, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="ID Number (DNI)" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding Dni, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="Alta" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding Alta, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="Date of Birth" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <DatePicker SelectedDate="{Binding FechaNacimiento, UpdateSourceTrigger=PropertyChanged}" 
+                               Style="{StaticResource ModernDatePickerStyle}"/>
+
+                    <TextBlock Text="Member Number" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding NumeroDeSocio, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="Phone Number" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding NumeroDeTelefono, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="Email" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding CorreoElectronico, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"/>
+
+                    <TextBlock Text="Postal Address" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <TextBox Text="{Binding DireccionPostal, UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{StaticResource ModernTextBoxStyle}"
+                            Height="70" 
+                            TextWrapping="Wrap" 
+                            AcceptsReturn="True"
+                            VerticalContentAlignment="Top"/>
+
+                    <TextBlock Text="Registration Date" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <DatePicker SelectedDate="{Binding FechaDeAlta, UpdateSourceTrigger=PropertyChanged}" 
+                               Style="{StaticResource ModernDatePickerStyle}"/>
+
+                    <TextBlock Text="Termination Date" Style="{StaticResource LabelTextBlockStyle}"/>
+                    <DatePicker SelectedDate="{Binding FechaDeBaja, UpdateSourceTrigger=PropertyChanged}" 
+                               Style="{StaticResource ModernDatePickerStyle}"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Action Buttons -->
+            <Border Grid.Row="1" 
+                    Background="{StaticResource SurfaceBrush}" 
+                    BorderBrush="{StaticResource BorderLightBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="30,20">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="💾 Save" 
+                            Command="{Binding SaveCommand}"
+                            Style="{StaticResource SuccessButtonStyle}"
+                            Margin="0,0,15,0"/>
+
+                    <Button Content="✖ Cancel" 
+                            Command="{Binding CancelCommand}"
+                            Style="{StaticResource NeutralButtonStyle}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
